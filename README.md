@@ -11,6 +11,7 @@ A missing URL is a call nobody can answer. At a closed night telephone exchange,
 - Suggests a real page for a close typo (try `/abuot`)
 - Essential explanation and home link in English, Hindi and Spanish
 - Native buttons, keys 1-9, live announcements, reduced-motion support
+- Layered CSS 3D night room with a rainy window, old switchboard, HOME door, lamp and red rotary phone; a six-second opening that can be skipped or replayed; a tactile 3D switchboard with a traveling cord plug and built-in message display; a four-second ticket-printing ending with a second HOME door; motion can be paused
 - Synthesised sound, off by default, with a visible mute
 - Offline fallback after one successful online visit that installs the service worker
 - Secret: type `operator`
@@ -29,6 +30,7 @@ Then open http://localhost:3000/deep/lost/page
 Host at the domain root: links and the service worker use root paths.
 
 ## AI disclosure and credits
-- **Claude (Anthropic):** generated the concept, visual design, on-page copy, code and this README, and ran local checks.
+- **Claude (Anthropic):** generated the original concept, visual design, on-page copy, code and README, and ran local checks before the 3D room update.
+- **OpenAI Codex:** built the CSS 3D room, opening, switchboard presentation and ticket ending, updated camera motion and documentation. Test results are reported with each change.
 - **Team contribution:** TODO: describe your own changes, testing and deployment.
 - **Assets:** no third-party libraries, fonts, images or audio. Uses system fonts, CSS/SVG and the Web Audio API.
