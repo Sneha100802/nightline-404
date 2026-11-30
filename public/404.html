@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>404: No such line · Nightline Exchange</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='6' fill='%23ff5c61'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#12090c;--ink:#f1e6d6;--red:#ff5c61;--green:#9dff7a;--wood:#24151a;--line:#5a3b43}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Georgia,"Times New Roman",serif}
+main{max-width:760px;margin:auto;padding:20px 16px 48px}
+.mono,button,.btn,.eyebrow{font-family:ui-monospace,Menlo,Consolas,monospace}
+.eyebrow{color:var(--red);font-size:12px;letter-spacing:.16em;text-transform:uppercase}
+h1{font-size:clamp(2rem,8vw,3.4rem);line-height:1.08;font-weight:400;margin:.2em 0}
+h2{font-weight:400;margin:0 0 .3em}
+code{color:var(--green);overflow-wrap:anywhere}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
+button,.btn{font-size:14px;min-height:44px;padding:10px 16px;border:1px solid var(--line);border-radius:4px;background:transparent;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.btn.primary{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
+a{color:var(--green)}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+[hidden]{display:none!important}
+.board{position:relative;margin-top:28px;background:var(--wood);border:1px solid var(--line);border-radius:10px;padding:18px 14px}
+.jacks{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.jack{flex-direction:column;justify-content:center;gap:6px;min-height:86px;padding:8px 2px}
+.lamp{width:12px;height:12px;border-radius:50%;background:#4a3035}
+.hole{width:24px;height:24px;border-radius:50%;background:#050203;border:4px solid #a98f6b}
+.jack[aria-pressed=true]{border-color:var(--ink)}
+.jack[aria-pressed=true] .lamp{background:var(--red);box-shadow:0 0 10px var(--red)}
+.jack.found .lamp{background:var(--green);box-shadow:0 0 10px var(--green)}
+.jack small{font-size:11px}
+#cord{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+#cord path{fill:none;stroke:var(--red);stroke-width:5;stroke-linecap:round;opacity:.75}
+#cord path.draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw .6s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.plug{margin:44px auto 0;width:max-content;font-size:12px;border:1px solid var(--line);border-radius:20px;padding:4px 14px}
+.heard{min-height:120px;border-left:3px solid var(--red);padding:10px 14px;margin:16px 0}
+#fragments{padding-left:22px}
+#fragments li{color:#bba9a0}
+#fragments li.got{color:var(--ink)}
+.ticket{background:var(--ink);color:#1c0e12;padding:20px;border-radius:3px;margin-top:22px;overflow-wrap:anywhere}
+.ticket dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:14px}
+.ticket dd{margin:0}
+.stamp{display:inline-block;border:3px solid #a3161d;color:#a3161d;padding:4px 12px;transform:rotate(-4deg);font-weight:700;letter-spacing:.1em}
+.ticket .btn{background:#1c0e12;color:var(--ink)}
+footer{margin-top:36px;font-size:13px;color:#bba9a0;border-top:1px solid var(--line);padding-top:14px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#cord path.draw{stroke-dasharray:none;stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <p class="eyebrow">HTTP 404 · Nightline Exchange · closed for good</p>
+  <h1>We can't connect your call.</h1>
+  <p><strong>This page doesn't exist.</strong> The address may be mistyped, moved or deleted. Nothing is wrong with your device.</p>
+  <p>You asked for <code id="path">this address</code></p>
+  <div class="row">
+    <a class="btn primary" href="/">Take me home</a>
+    <button type="button" id="back" hidden>Go back</button>
+    <a class="btn" id="guess" href="/" hidden></a>
+  </div>
+  <div lang="hi"><p>यह पेज मौजूद नहीं है। <a href="/">होम पेज पर जाएँ</a></p></div>
+  <div lang="es"><p>Esta página no existe. <a href="/">Volver al inicio</a></p></div>
+</header>
+
+<noscript><p>The switchboard needs JavaScript. The home link above works without it.</p></noscript>
+
+<section id="game" aria-labelledby="gameTitle" hidden>
+  <div class="board" id="board">
+    <h2 id="gameTitle">One call is still waiting</h2>
+    <p>Mrs. Vale, the last woman on the switchboard, left a message split across <strong>three lines</strong>. Choose a jack to patch your cord in and listen. A voice may tell you where to try next. <span class="mono">(Keys 1–9 work too.)</span></p>
+    <div class="row"><button type="button" id="sound" aria-pressed="false">Sound: off</button><button type="button" id="reset">Pull the cord</button></div>
+    <div class="jacks" id="jacks" role="group" aria-label="Switchboard jacks"></div>
+    <div class="plug mono" id="plug">YOUR CALL</div>
+    <svg id="cord" aria-hidden="true"><path pathLength="1"/></svg>
+  </div>
+  <div class="heard" role="status" aria-live="polite" id="heard">The line is quiet. A lamp is waiting for you.</div>
+  <h2>Mrs. Vale's message <span id="count" class="mono">0/3</span></h2>
+  <ol id="fragments"><li>— static —</li><li>— static —</li><li>— static —</li></ol>
+  <article class="ticket" id="ticket" tabindex="-1" aria-labelledby="ticketTitle" hidden>
+    <p class="eyebrow" style="color:#8c1218">Toll ticket · Nightline Exchange</p>
+    <h2 id="ticketTitle">You stayed on the line.</h2>
+    <dl class="mono">
+      <dt>Wanted</dt><dd id="tPath"></dd>
+      <dt>Ticket</dt><dd id="tNo"></dd>
+      <dt>Time</dt><dd id="tTime"></dd>
+      <dt>Charge</dt><dd>nothing. Getting lost is free.</dd>
+    </dl>
+    <p><span class="stamp mono">PATCHED HOME</span></p>
+    <p>“Whoever you were calling isn't here. But you shouldn't have to sit in the dark. I've left the home line open.” <em>Mrs. Vale</em></p>
+    <a class="btn" href="/">Connect me home</a>
+  </article>
+</section>
+<footer>A fictional exchange. Sound is made in your browser and starts only if you turn it on.<span id="visits"></span></footer>
+</main>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const path=location.pathname;
+let shown=path;try{shown=decodeURIComponent(path)}catch(e){}
+if(shown.length>120)shown=shown.slice(0,117)+'…';
+$('path').textContent=shown;
+
+/* Back only when there is somewhere to go; Home always works */
+if(history.length>1){$('back').hidden=false;$('back').onclick=()=>history.back()}
+
+/* Suggested route: list only pages that really exist on your site */
+const ROUTES={'/about.html':'About'};
+const dist=(a,b)=>{let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(c[j-1]+1,p[j]+1,p[j-1]+(a[i-1]!==b[j-1]));p=c}return p[b.length]};
+const norm=s=>s.toLowerCase().replace(/\.html$/,'').replace(/\/+$/,'');
+const last=s=>norm(s).split('/').pop().slice(0,40);
+const want=last(shown);
+const best=Object.keys(ROUTES).map(r=>[r,dist(want,last(r))]).sort((a,b)=>a[1]-b[1])[0];
+if(want&&best&&best[1]<=(last(best[0]).length>=5?2:1)){const g=$('guess');g.href=best[0];g.textContent='Did you mean '+ROUTES[best[0]]+'?';g.hidden=false}
+
+/* Each URL gets its own wiring (stable for the same address) */
+let seed=2166136261;for(const c of path)seed=Math.imul(seed^c.charCodeAt(0),16777619)>>>0;
+let s=seed||1;const rnd=n=>{s^=s<<13;s^=s>>>17;s^=s<<5;s>>>=0;return s%n};
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const names=['Harbour','Orchard','Lantern','Chapel','Foundry','Meadow','Signal','Willow','Terminus'];
+const order=shuffle([...names.keys()]);
+const keyLines=order.slice(0,3);
+const words=['If you can hear this, the page you wanted is gone.','It is not your fault. Addresses move; people mistype.','Do not wait for it. I kept one line open, and it goes home.'];
+const ghosts=shuffle([
+ 'A kettle whistles. Nobody lifts it off.',
+ 'Someone counts: “four… nought… four…” then starts again.',
+ 'A woman asks if the last train has left. She does not wait for the answer.',
+ 'Rain on a tin roof, and a chair creaking.',
+ 'A child whispers a phone number with one digit missing.',
+ 'A man rehearses an apology. He gets halfway.',
+ 'A music box winds down.']);
+
+const board=$('board'),cordPath=document.querySelector('#cord path');
+const found=new Set();let active=null,stage=0,gi=0;const ghostFor={};
+const buttons=names.map((n,i)=>{
+ const b=document.createElement('button');b.type='button';b.className='jack';b.setAttribute('aria-pressed','false');
+ b.innerHTML='<span class="lamp"></span><span class="hole"></span><small>'+(i+1)+' · '+n+'</small>';
+ b.onclick=()=>patch(i);$('jacks').appendChild(b);return b});
+
+function drawCord(animate){
+ if(active===null){cordPath.removeAttribute('d');return}
+ const o=board.getBoundingClientRect(),a=$('plug').getBoundingClientRect(),h=buttons[active].querySelector('.hole').getBoundingClientRect();
+ const x1=a.left+a.width/2-o.left,y1=a.top-o.top,x2=h.left+h.width/2-o.left,y2=h.top+h.height/2-o.top;
+ cordPath.classList.remove('draw');
+ cordPath.setAttribute('d',`M${x1} ${y1} C${x1} ${y1+55},${x2} ${y2+130},${x2} ${y2}`);
+ if(animate){cordPath.getBoundingClientRect();cordPath.classList.add('draw')}
+}
+addEventListener('resize',()=>drawCord(false));
+if(window.ResizeObserver)new ResizeObserver(()=>drawCord(false)).observe(board);
+
+function patch(i){
+ active=i;buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+ drawCord(true);tone(i);
+ let msg;
+ const k=keyLines.indexOf(i);
+ if(k>-1&&k<=stage){
+  if(k===stage){stage++;found.add(i);buttons[i].classList.add('found');buttons[i].setAttribute('aria-label',(i+1)+' '+names[i]+', message found');
+   const li=$('fragments').children[k];li.textContent=words[k];li.className='got';$('count').textContent=stage+'/3'}
+  msg=names[i]+' line: “'+words[k]+'”'+(stage<3?' Then, softly: “Try '+names[keyLines[stage]]+'.”':'');
+  if(stage===3&&$('ticket').hidden)finish();
+ }else{
+  if(!ghostFor[i])ghostFor[i]=ghosts[gi++%ghosts.length];
+  msg=names[i]+' line: '+ghostFor[i]+' A voice cuts in: “Wrong line, love. Try '+names[keyLines[Math.min(stage,2)]]+'.”';
+  if(stage===3)msg=names[i]+' line: '+ghostFor[i];
+ }
+ $('heard').textContent=msg;
+}
+function finish(){
+ $('tPath').textContent=shown;
+ $('tNo').textContent='NX-404-'+seed.toString(16).toUpperCase().padStart(8,'0');
+ $('tTime').textContent=new Date().toLocaleString();
+ $('ticket').hidden=false;
+ $('heard').textContent+=' Your toll ticket has printed below.';
+}
+$('reset').onclick=()=>{active=null;buttons.forEach(b=>b.setAttribute('aria-pressed','false'));drawCord();$('heard').textContent='Cord pulled. Found fragments are kept.'};
+
+/* Sound: silent until the visitor opts in */
+let ctx,on=false;
+function beep(freqs,dur){if(!on||!ctx)return;const g=ctx.createGain();g.gain.setValueAtTime(.04,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+dur);g.connect(ctx.destination);freqs.forEach(f=>{const o=ctx.createOscillator();o.frequency.value=f;o.connect(g);o.start();o.stop(ctx.currentTime+dur)})}
+function tone(i){beep([[697,770,852][Math.floor(i/3)],[1209,1336,1477][i%3]],.25)}
+$('sound').onclick=e=>{const A=window.AudioContext||window.webkitAudioContext;if(!A){e.target.textContent='Sound unavailable';return}on=!on;if(on){ctx=ctx||new A();ctx.resume()}else if(ctx)ctx.suspend();e.target.textContent='Sound: '+(on?'on (mute)':'off');e.target.setAttribute('aria-pressed',String(on));beep([350,440],.8)};
+
+/* Keys 1-9 patch; typing "operator" is the hidden secret */
+let typed='';
+addEventListener('keydown',e=>{
+ if(e.ctrlKey||e.metaKey||e.altKey)return;
+ if(/^[1-9]$/.test(e.key))patch(+e.key-1);
+ typed=(typed+e.key.toLowerCase()).slice(-8);
+ if(typed==='operator'){$('heard').textContent='“You asked for the operator. Nobody has in years. Between us: start at '+names[keyLines[0]]+'.”';beep([440,554,659],1.2)}
+});
+
+/* The exchange remembers repeat callers (this browser only) */
+try{const v=(+localStorage.getItem('nx-visits')||0)+1;localStorage.setItem('nx-visits',v);
+ if(v>1){$('visits').textContent=' Lost calls from this browser: '+v+'.';$('heard').textContent=v>2?'“You again? Call number '+v+'. I kept your seat warm.”':'“I think I have heard you before.”'}}catch(e){}
+
+$('game').hidden=false;
+if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});
+})();
+</script>
+</body>
+</html>
