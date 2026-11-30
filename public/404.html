@@ -85,15 +85,10 @@ header [lang] a{display:inline-flex;align-items:center;min-height:44px}
 footer{margin-top:36px;font-size:13px;color:#bba9a0;border-top:1px solid var(--line);padding-top:14px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#cord path.draw{stroke-dasharray:none;stroke-dashoffset:0}}
 
-/* The exchange continues beyond the stage: faint wires, cold glass, and a distant light. */
-body{position:relative;min-height:100vh;background:radial-gradient(ellipse 48% 70% at 50% 0,#351a23 0,#1c0e14 50%,transparent 100%),radial-gradient(ellipse 42% 58% at 8% 30%,#28314044 0,transparent 72%),radial-gradient(ellipse 35% 55% at 94% 78%,#58301e33 0,transparent 72%),var(--bg)}
-body::before,body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0}
-body::before{background:repeating-linear-gradient(90deg,transparent 0 54px,#b9956613 55px 56px,transparent 57px 112px),repeating-linear-gradient(0deg,transparent 0 166px,#b995660b 167px 168px,transparent 169px 318px),radial-gradient(circle at 8% 22%,transparent 0 75px,#ad8b6222 76px 77px,transparent 78px),radial-gradient(circle at 91% 66%,transparent 0 115px,#ad8b621a 116px 117px,transparent 118px);mask-image:linear-gradient(90deg,#000 0,transparent 30%,transparent 70%,#000 100%)}
-body::after{inset:-10% auto -10% -12%;width:55%;background:radial-gradient(ellipse at 25% 35%,#9fb7d51a 0,#9fb7d505 42%,transparent 68%);animation:backdrop-drift 26s ease-in-out infinite alternate}
-@keyframes backdrop-drift{from{transform:translate3d(-16px,0,0);opacity:.55}to{transform:translate3d(24px,14px,0);opacity:1}}
+/* A little cold light on the wall; the exchange itself carries the detail. */
+body{position:relative;min-height:100vh;background:radial-gradient(ellipse 50vw 75vh at 4% 34%,#60718820 0,transparent 75%),radial-gradient(ellipse 42vw 80vh at 96% 82%,#64352b24 0,transparent 78%),linear-gradient(110deg,#0c090d 0,#1b0e14 48%,#0d080b 100%)}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse 65% 82% at 50% 36%,transparent 42%,#05030599 100%)}
 main{position:relative;z-index:1}
-.still::after{animation-play-state:paused!important}
-@media (prefers-reduced-motion:reduce){body::after{animation:none!important}}
 /* The stage is a small room, not a transformed flat illustration. Its still state is complete. */
 .scene,.scene *{pointer-events:none}
 .scene{--yaw:0deg;--pitch:0deg;position:relative;isolation:isolate;width:100%;height:clamp(310px,62vw,470px);margin:20px 0 0;overflow:hidden;border:1px solid #6a4549;border-radius:10px;background:#090507;perspective:850px;box-shadow:0 20px 50px #0009,inset 0 0 80px #000}
