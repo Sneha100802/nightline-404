@@ -1,6 +1,6 @@
 // Online requests pass straight through, so real status codes are preserved.
 // The cache is used only when the network fails.
-const CACHE='nightline-v6';
+const CACHE='nightline-v9';
 self.addEventListener('install',e=>{e.waitUntil((async()=>{
   const c=await caches.open(CACHE);
   for(const url of ['/','/about.html','/404.html']){
@@ -18,9 +18,8 @@ self.addEventListener('fetch',e=>{
     const c=await caches.open(CACHE);
     let p=new URL(e.request.url).pathname;
     if(p==='/index.html') p='/';
-    if(p==='/about') p='/about.html';
     const hit=await c.match(p);
-    if(hit && p!=='/404.html') return hit;
+    if(hit) return hit;
     const miss=await c.match('/404.html');
     return new Response(await miss.blob(),{status:404,headers:{'Content-Type':'text/html; charset=utf-8'}});
   }));

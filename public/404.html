@@ -21,6 +21,8 @@ button,.btn{font-size:14px;min-height:44px;padding:10px 16px;border:1px solid va
 .btn.primary{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
 a{color:var(--green)}
 :focus-visible{outline:3px solid var(--green);outline-offset:3px}
+#gameTitle:focus{outline:3px solid var(--green);outline-offset:4px}
+header [lang] a{display:inline-flex;align-items:center;min-height:44px}
 [hidden]{display:none!important}
 .board{position:relative;isolation:isolate;margin:34px 0 30px;padding:20px clamp(11px,3vw,22px) 24px;border:6px ridge #aa895b;border-radius:15px;background:repeating-linear-gradient(94deg,#34201d 0 16px,#432920 17px 26px,#2b1919 27px 42px);box-shadow:inset 0 0 0 5px #1b0e10,inset 0 0 44px #000c,0 14px 0 #1b0d0e,0 25px 40px #000a;perspective:1000px}
 .board:before{content:"";position:absolute;inset:8px;pointer-events:none;border:1px solid #b8986580;border-radius:8px;background:radial-gradient(circle at 9px 9px,#e1bd7e 0 2px,#6f4b36 3px,transparent 4px),radial-gradient(circle at calc(100% - 9px) 9px,#e1bd7e 0 2px,#6f4b36 3px,transparent 4px),radial-gradient(circle at 9px calc(100% - 9px),#e1bd7e 0 2px,#6f4b36 3px,transparent 4px),radial-gradient(circle at calc(100% - 9px) calc(100% - 9px),#e1bd7e 0 2px,#6f4b36 3px,transparent 4px)}
@@ -89,19 +91,22 @@ body{background:radial-gradient(ellipse at 50% 0,#2b141b 0,var(--bg) 60%) fixed 
 .scene{--yaw:0deg;--pitch:0deg;position:relative;isolation:isolate;width:100%;height:clamp(310px,62vw,470px);margin:20px 0 0;overflow:hidden;border:1px solid #6a4549;border-radius:10px;background:#090507;perspective:850px;box-shadow:0 20px 50px #0009,inset 0 0 80px #000}
 .scene-camera{position:absolute;inset:-4%;transform-style:preserve-3d;transform:rotateY(var(--yaw)) rotateX(var(--pitch));transition:transform .45s ease-out}
 .intro-camera{position:absolute;inset:0;transform-style:preserve-3d}
-.room-drift{position:absolute;inset:0;transform-style:preserve-3d;animation:room-drift 18s ease-in-out infinite alternate}
-@keyframes room-drift{from{transform:translate3d(-7px,2px,0) rotateY(-3deg) rotateX(1deg)}to{transform:translate3d(8px,-3px,0) rotateY(3deg) rotateX(-1deg)}}
+.room-drift{position:absolute;inset:0;transform-style:preserve-3d;animation:room-drift 22s ease-in-out infinite alternate}
+@keyframes room-drift{from{transform:translate3d(-15px,3px,-18px) rotateY(-4deg) rotateX(1deg)}to{transform:translate3d(15px,-5px,28px) rotateY(4deg) rotateX(-1deg)}}
 .room-drift>div{position:absolute;transform-style:preserve-3d}
 .back-wall{inset:0;transform:translateZ(-220px);background:radial-gradient(ellipse at 43% 24%,#46343b 0,#22151b 48%,#120b0e 90%);box-shadow:inset 0 0 100px 25px #000a}
 .back-art{width:100%;height:100%;display:block}
 .rain-lines{animation:rain-drift 3s linear infinite}
 @keyframes rain-drift{to{transform:translateY(39px)}}
+.moon-cloud{animation:cloud-pass 18s ease-in-out infinite alternate}
+@keyframes cloud-pass{from{transform:translateX(-24px)}to{transform:translateX(72px)}}
 .side-wall{top:-4%;bottom:-4%;width:22%;background:repeating-linear-gradient(90deg,#2a171b 0 5px,#382126 6px 8px,#1d1116 9px 52px);box-shadow:inset 0 0 65px #000c}
 .side-wall.left{left:-9%;transform:translateZ(-112px) rotateY(69deg);transform-origin:left center}
 .side-wall.right{right:-9%;transform:translateZ(-112px) rotateY(-69deg);transform-origin:right center}
 .floor{left:-8%;right:-8%;bottom:-26%;height:69%;transform:translateZ(-118px) rotateX(72deg);transform-origin:center bottom;background:repeating-linear-gradient(90deg,#261519 0 1px,#352026 2px 14%,#160d10 14.3% 14.8%),linear-gradient(#2b1a1e,#0a0608);box-shadow:0 -12px 55px #000b}
 .floor:after{content:"";position:absolute;inset:0;background:linear-gradient(#0000,#0009),repeating-linear-gradient(0deg,#0000 0 38px,#09050699 39px 41px)}
-.window-light{left:7%;top:9%;width:35%;height:58%;transform:translateZ(-175px);background:linear-gradient(115deg,#a1b8d322,#93badd04 65%);clip-path:polygon(0 0,100% 0,160% 100%,-35% 100%);filter:blur(10px)}
+.window-light{left:7%;top:9%;width:35%;height:58%;transform:translateZ(-175px);background:linear-gradient(115deg,#b9d2ed30,#93badd05 65%);clip-path:polygon(0 0,100% 0,160% 100%,-35% 100%);filter:blur(10px);animation:moon-shift 19s ease-in-out infinite alternate}
+@keyframes moon-shift{from{opacity:.4;translate:-12px 0}to{opacity:.9;translate:18px 7px}}
 .door-zone{right:8%;top:17%;width:20%;height:60%;transform:translateZ(-38px)}
 .home-sign{position:absolute;left:-8%;right:-8%;top:-13%;padding:2px 0;border:1px solid #706049;background:#1b1914;color:#b9eaa0;text-align:center;font:700 clamp(10px,1.8vw,16px)/1.5 ui-monospace,monospace;letter-spacing:.22em;text-shadow:0 0 9px #9dff7a88;box-shadow:0 0 13px #9dff7a22}
 .home-opening{position:absolute;inset:0;background:#140a0b;border:7px ridge #7c5c42;box-shadow:0 0 0 5px #1a0c0d,0 15px 45px #000}
@@ -113,7 +118,8 @@ body{background:radial-gradient(ellipse at 50% 0,#2b141b 0,var(--bg) 60%) fixed 
 .warm-spill{right:-7%;bottom:0;width:62%;height:42%;transform:translateZ(-21px) rotateX(70deg);transform-origin:center bottom;background:radial-gradient(ellipse at 75% 3%,#ffe0a8aa,#ffbe682d 55%,#ffbe6800 73%);clip-path:polygon(54% 0,80% 0,100% 100%,0 100%)}
 .solved .door{transform:rotateY(-79deg)}
 .solved .warm{opacity:1}
-.lamp-rig{left:43%;top:-5%;width:20%;height:61%;transform:translateZ(14px);filter:drop-shadow(0 10px 20px #0009)}
+.lamp-rig{left:43%;top:-5%;width:20%;height:61%;transform:translateZ(14px);transform-origin:50% 0;filter:drop-shadow(0 10px 20px #0009);animation:lamp-idle 9s ease-in-out infinite alternate}
+@keyframes lamp-idle{from{transform:translateZ(14px) rotate(-2deg)}to{transform:translateZ(14px) rotate(2deg)}}
 .lamp-wire{position:absolute;left:50%;top:0;width:2px;height:37%;background:#b3946a}
 .lamp-shade{position:absolute;left:23%;top:32%;width:54%;height:16%;background:linear-gradient(#e9c892,#8d633e 48%,#302025);clip-path:polygon(30% 0,70% 0,100% 100%,0 100%);border-bottom:5px solid #e4bd7f;filter:drop-shadow(0 0 10px #ffe1aa)}
 .lamp-glow{position:absolute;left:37%;top:46%;width:26%;height:5%;border-radius:50%;background:#fff0c9;box-shadow:0 0 23px 12px #ffc97588;animation:lamp-breathe 6s ease-in-out infinite alternate}
@@ -122,8 +128,11 @@ body{background:radial-gradient(ellipse at 50% 0,#2b141b 0,var(--bg) 60%) fixed 
 @keyframes lamp-breathe{to{opacity:.76}}
 .desk{left:4%;bottom:-2%;width:59%;height:31%;transform:translateZ(120px)}
 .desk-top{position:absolute;inset:5% 0 14%;transform:rotateX(28deg);background:linear-gradient(160deg,#7a4b34,#3d251f 55%,#211217);border:7px solid #261417;border-top-color:#a17450;box-shadow:0 18px 0 #1a0d10,0 25px 36px #000d,inset 0 0 30px #0009}
+.desk-top:after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 15%,#e1b57b24 45%,transparent 70%);animation:desk-glint 17s ease-in-out infinite alternate}
+@keyframes desk-glint{from{transform:translateX(-20%);opacity:.3}to{transform:translateX(22%);opacity:.8}}
 .desk-front{position:absolute;left:2%;right:2%;bottom:0;height:23%;background:linear-gradient(#4c2a23,#180c10);border:3px solid #6b3c2d;box-shadow:0 12px 25px #000b}
-.paper-slips{position:absolute;left:8%;top:6%;width:36%;height:61%;transform:translateZ(14px) rotate(-8deg);filter:drop-shadow(3px 5px 3px #0008)}
+.paper-slips{position:absolute;left:8%;top:6%;width:36%;height:61%;transform:translateZ(14px) rotate(-8deg);transform-origin:15% 80%;filter:drop-shadow(3px 5px 3px #0008);animation:paper-breath 11s ease-in-out infinite alternate}
+@keyframes paper-breath{from{transform:translateZ(14px) rotate(-8deg)}to{transform:translateZ(14px) rotate(-5deg)}}
 .phone-body{position:absolute;right:8%;top:4%;width:43%;height:76%;transform:translateZ(35px);border-radius:48% 48% 20% 20%/58% 58% 20% 20%;background:linear-gradient(125deg,#ff7170 0,#b32e38 36%,#5e1424 84%);border:4px solid #5c1723;box-shadow:inset 3px 5px 9px #ffa19388,inset -10px -10px 14px #3b0d18,6px 13px 15px #000b}
 .phone-body:after{content:"";position:absolute;left:9%;right:9%;bottom:2%;height:14%;border-radius:50%;background:#3b111b;box-shadow:0 4px 0 #160a0d}
 .phone-dial{position:absolute;left:27%;top:12%;width:46%;aspect-ratio:1;border-radius:50%;transform:translateZ(17px) rotateX(17deg);background:repeating-conic-gradient(from 1deg,#ede0c6 0 14deg,#483b35 15deg 29deg,#d9c9a8 30deg 36deg);border:6px solid #d6b681;box-shadow:0 0 0 5px #6e2630,inset 0 0 0 9px #2e181a,2px 5px 6px #0009}
@@ -138,7 +147,7 @@ body{background:radial-gradient(ellipse at 50% 0,#2b141b 0,var(--bg) 60%) fixed 
 .dust.back{transform:translateZ(-160px);animation-duration:23s}.dust.front{transform:translateZ(73px);animation-delay:-9s}
 @keyframes dust-float{to{translate:16px -20px;opacity:.25}}
 .scene-grain,.scene-vignette{position:absolute;inset:0;z-index:4}
-.scene-grain{opacity:.09;background-image:repeating-linear-gradient(13deg,#fff 0 1px,#0000 1px 3px),repeating-linear-gradient(107deg,#000 0 1px,#0000 1px 4px)}
+.scene-grain{opacity:.045;background-image:repeating-linear-gradient(13deg,#fff 0 1px,#0000 1px 3px),repeating-linear-gradient(107deg,#000 0 1px,#0000 1px 4px)}
 .scene-vignette{background:radial-gradient(ellipse at 50% 48%,transparent 32%,#0804058c 100%);box-shadow:inset 0 0 38px 7px #050203}
 .stage-shell{position:relative}
 .intro-veil{position:absolute;inset:0;z-index:3;background:#090507;opacity:0}
@@ -150,15 +159,17 @@ body{background:radial-gradient(ellipse at 50% 0,#2b141b 0,var(--bg) 60%) fixed 
 .intro-running .intro-camera{animation:intro-camera 6s ease-in-out both}
 .intro-running .lamp-glow,.intro-running .lamp-cone,.intro-running .light-pool{animation:intro-light 6s ease-in-out both}
 .intro-running .lamp-rig{animation:intro-swing 6s ease-in-out both;transform-origin:50% 0}
+.intro-running .phone-body{animation:intro-phone 6s ease-in-out both}
 .intro-running .phone-receiver{animation:intro-handset 6s ease-in-out both;transform-origin:50% 50%}
 .intro-running .air-ring{animation:intro-ring 6s ease-out both}
 .intro-running .air-ring.second{animation:intro-ring-late 6s ease-out both}
 .intro-running #answer:not([hidden]){animation:intro-answer .5s ease-out both}
-@keyframes intro-veil{0%,16.7%{opacity:.5}33.3%{opacity:.08}40%,100%{opacity:0}}
-@keyframes intro-camera{0%,25%{transform:translateZ(-95px) scale(.89)}66.7%{transform:translateZ(25px) scale(1.035)}91.7%,100%{transform:none}}
+@keyframes intro-veil{0%,16.7%{opacity:.42}33.3%{opacity:.08}40%,100%{opacity:0}}
+@keyframes intro-camera{0%,16.7%{transform:translate3d(-18px,0,-115px) rotateY(-4deg) scale(.87)}25%{transform:translate3d(-14px,0,-100px) rotateY(-3deg) scale(.89)}51%{transform:translate3d(3px,0,-12px) rotateY(1deg) scale(1.01)}75%{transform:translate3d(9px,0,30px) rotateY(2deg) scale(1.035)}91.7%,100%{transform:none}}
 @keyframes intro-light{0%,16.7%{opacity:.07}33.3%,100%{opacity:1}}
 @keyframes intro-swing{0%,16.7%{transform:translateZ(14px) rotate(0)}33.3%{transform:translateZ(14px) rotate(-3deg)}50%{transform:translateZ(14px) rotate(3deg)}66.7%{transform:translateZ(14px) rotate(-2deg)}83.3%{transform:translateZ(14px) rotate(2deg)}100%{transform:translateZ(14px) rotate(0)}}
-@keyframes intro-handset{0%,50%,75%,100%{transform:translateZ(63px) rotate(-4deg)}54%,62%,70%{transform:translateZ(63px) rotate(-7deg)}58%,66%,73%{transform:translateZ(63px) rotate(-1deg)}}
+@keyframes intro-phone{0%,49%,78%,100%{transform:translateZ(35px)}53%,63%,72%{transform:translateZ(38px) rotate(-1deg)}58%,68%{transform:translateZ(37px) rotate(1deg)}}
+@keyframes intro-handset{0%,49%,78%,100%{transform:translateZ(63px) rotate(-4deg)}53%,63%,72%{transform:translateZ(75px) translateY(-5px) rotate(-7deg)}58%,68%{transform:translateZ(70px) translateY(-2px) rotate(0)}}
 @keyframes intro-ring{0%,50%{opacity:0;transform:translateZ(70px) scale(.45)}57%{opacity:.32}75%,100%{opacity:0;transform:translateZ(70px) scale(1.6)}}
 @keyframes intro-ring-late{0%,53%{opacity:0;transform:translateZ(70px) scale(.45)}60%{opacity:.25}75%,100%{opacity:0;transform:translateZ(70px) scale(1.45)}}
 @keyframes intro-answer{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
@@ -197,6 +208,7 @@ body{background:radial-gradient(ellipse at 50% 0,#2b141b 0,var(--bg) 60%) fixed 
 .still #sub{animation:none!important;opacity:1;transform:none}
 .still #cord path.draw{stroke-dasharray:none;stroke-dashoffset:0}
 @media (max-width:480px){main{padding-top:10px}header>.eyebrow{margin:0 0 4px;font-size:10px}header h1{font-size:1.75rem;line-height:1.06;margin:0 0 6px}header>p:not(.eyebrow){margin:5px 0;font-size:14px;line-height:1.32}header>.row{margin:8px 0}.scene{height:300px;margin-top:12px}.scene-camera{inset:-2%}.door-zone{right:12%;width:22%;height:58%;top:21%}.desk{left:0;width:64%;height:29%;bottom:0}.lamp-rig{left:36%;width:25%}.side-wall{width:18%}.board{padding:14px 10px 18px;border-width:4px}.panel{--panel-rest:rotateX(2deg) rotateY(-.5deg);padding:8px}.jacks{gap:6px}.jack{min-height:86px;padding:6px 1px;gap:5px}.nameplate{font-size:10px;padding:2px 3px}.hole{width:27px;height:27px}.cabinet-display{padding:8px}.heard{font-size:13px}}
+@media (max-width:480px){@keyframes room-drift{from{transform:translate3d(-5px,2px,-8px) rotateY(-1deg)}to{transform:translate3d(5px,-2px,10px) rotateY(1deg)}}@keyframes intro-camera{0%,25%{transform:translateZ(-55px) scale(.94)}51%{transform:translateZ(-5px) scale(1)}75%{transform:translateZ(12px) scale(1.01)}91.7%,100%{transform:none}}}
 @media (max-width:600px){.ending{grid-template-columns:1fr;gap:10px}.ending-console{min-height:190px}.ending-label{font-size:10px}.ceremony-lamps{top:41px}.mini-home{right:14%;top:29%;width:23%;height:62%}.ticket-machine{padding-top:36px}.ticket{padding:24px 18px 22px;font-size:14px;line-height:1.4}.ticket p{margin:9px 0}.ticket dl{font-size:12px}}
 @media (max-width:480px) and (hover:hover) and (pointer:fine){.board:hover .panel{transform:rotateX(3deg) rotateY(0deg)}}
 @media (prefers-reduced-motion:reduce){#motion{display:none}.scene-camera{transform:none!important}.board:hover .panel{transform:var(--panel-rest)!important}.jack:hover:not([aria-pressed=true]){transform:translateZ(10px)!important}}
@@ -207,7 +219,7 @@ body{background:radial-gradient(ellipse at 50% 0,#2b141b 0,var(--bg) 60%) fixed 
 <header>
   <p class="eyebrow">HTTP 404 · Nightline Exchange · closed for good</p>
   <h1>We can't connect your call.</h1>
-  <p><strong>This page doesn't exist.</strong> The address may be mistyped, moved or deleted. Nothing is wrong with your device.</p>
+  <p><strong>This page doesn't exist.</strong> The address may have moved, or one letter may be wrong.</p>
   <p>You asked for <code id="path">this address</code></p>
   <div class="row">
     <a class="btn primary" href="/">Take me home</a>
@@ -226,7 +238,7 @@ body{background:radial-gradient(ellipse at 50% 0,#2b141b 0,var(--bg) 60%) fixed 
         <clipPath id="windowClip"><rect x="48" y="45" width="226" height="205" rx="2"/></clipPath>
       </defs>
       <rect x="48" y="45" width="226" height="205" fill="url(#sky)"/>
-      <g clip-path="url(#windowClip)"><circle cx="191" cy="92" r="31" fill="#f1e6d6" opacity=".86"/><circle cx="191" cy="92" r="48" fill="#e4efff" opacity=".08"/><path d="M48 219Q92 166 133 209T232 189L285 230v40H48Z" fill="#171d2b"/><rect class="rain-lines" x="42" y="-8" width="242" height="294" fill="url(#rainPattern)"/></g>
+      <g clip-path="url(#windowClip)"><circle cx="191" cy="92" r="31" fill="#f1e6d6" opacity=".86"/><circle cx="191" cy="92" r="48" fill="#e4efff" opacity=".08"/><path class="moon-cloud" d="M82 107q29-21 67-6t67 1q26-9 61 2v21q-41-8-67 0t-64-4q-34-11-64 5Z" fill="#121b2c" opacity=".55"/><path d="M48 219Q92 166 133 209T232 189L285 230v40H48Z" fill="#171d2b"/><rect class="rain-lines" x="42" y="-8" width="242" height="294" fill="url(#rainPattern)"/></g>
       <rect x="42" y="39" width="238" height="217" fill="none" stroke="#7b5545" stroke-width="11"/><path d="M161 43v211M47 146h228" stroke="#76503e" stroke-width="8"/><path d="M53 51h213v193H53z" fill="none" stroke="#27191b" stroke-width="3"/>
       <path d="M299 63h251v288H299z" fill="url(#panel)" stroke="#8b6246" stroke-width="9"/><rect x="315" y="109" width="218" height="217" fill="url(#jackPattern)" opacity=".82"/>
       <rect x="316" y="75" width="217" height="27" fill="#1b1112" stroke="#906c4b" stroke-width="2"/><text x="424" y="94" fill="#c3a87b" font-size="15" text-anchor="middle" letter-spacing="4" font-family="monospace">NIGHTLINE</text>
@@ -261,7 +273,7 @@ body{background:radial-gradient(ellipse at 50% 0,#2b141b 0,var(--bg) 60%) fixed 
 <section id="game" aria-labelledby="gameTitle" hidden>
   <div class="board" id="board">
     <h2 id="gameTitle" tabindex="-1">One call is still waiting</h2>
-    <p>Mrs. Vale, the last woman on the switchboard, left a message split across <strong>three lines</strong>. Choose a jack to patch your cord in and listen. A voice may tell you where to try next. <span class="mono">(Keys 1–9 work too.)</span></p>
+    <p>Mrs. Vale left a message on <strong>three lines</strong>. Patch a jack. Listen for the next name. <span class="mono">Keys 1–9 work too.</span></p>
     <div class="row"><button type="button" id="sound" aria-pressed="false">Sound: off</button><button type="button" id="reset">Pull the cord</button></div>
     <div class="panel" id="jackPanel">
       <div class="jacks" id="jacks" role="group" aria-label="Switchboard jacks"></div>
@@ -292,16 +304,16 @@ body{background:radial-gradient(ellipse at 50% 0,#2b141b 0,var(--bg) 60%) fixed 
       <dt>Wanted</dt><dd id="tPath"></dd>
       <dt>Ticket</dt><dd id="tNo"></dd>
       <dt>Time</dt><dd id="tTime"></dd>
-      <dt>Charge</dt><dd>nothing. Getting lost is free.</dd>
+      <dt>Charge</dt><dd>waived by operator</dd>
     </dl>
     <p><span class="stamp mono">PATCHED HOME</span></p>
-    <p>“Whoever you were calling isn't here. But you shouldn't have to sit in the dark. I've left the home line open.” <em>Mrs. Vale</em></p>
+    <p>“The home line is open. I won't close it.” <em>Mrs. Vale</em></p>
     <a class="btn" id="ticketHome" href="/">Connect me home</a>
   </article>
   </div></div>
   <span class="sr" id="completionNotice" role="status" aria-live="polite"></span>
 </section>
-<footer>A fictional exchange. Sound is made in your browser and starts only if you turn it on.<span id="visits"></span></footer>
+<footer>Fictional exchange. Audio stays off until you turn it on.<span id="visits"></span></footer>
 </main>
 <script>
 (()=>{
@@ -330,7 +342,7 @@ const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[
 const names=['Harbour','Orchard','Lantern','Chapel','Foundry','Meadow','Signal','Willow','Terminus'];
 const order=shuffle([...names.keys()]);
 const keyLines=order.slice(0,3);
-const words=['If you can hear this, the page you wanted is gone.','It is not your fault. Addresses move; people mistype.','Do not wait for it. I kept one line open, and it goes home.'];
+const words=['The line you asked for was cut years ago.','Some nights, it still rings.','I left the home circuit open. Follow it.'];
 const ghosts=shuffle([
  'A kettle whistles. Nobody lifts it off.',
  'Someone counts: “four… nought… four…” then starts again.',

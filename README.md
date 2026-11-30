@@ -3,7 +3,7 @@
 **World:** Haunted. **Stack:** plain HTML, CSS and JavaScript. No dependencies, no build step.
 
 ## Story
-A missing URL is a call nobody can answer. At a closed night telephone exchange, the visitor patches a cord into switchboard jacks, follows the voices, and recovers Mrs. Vale's three-part message (she was the last woman on the switchboard). A toll ticket stamped PATCHED HOME records the address they were looking for. The lost destination stands for every wrong turn: it isn't your fault, and there is always an open line home.
+A missing URL is a call that cannot be connected. In a closed night telephone exchange, the visitor patches a cord into switchboard jacks and recovers Mrs. Vale's three-part message. The line was cut years ago; it still rings. A toll ticket stamped PATCHED HOME records the missing address and points to the home circuit she left open.
 
 ## Features
 - Each URL gets its own stable wiring and ticket number
@@ -11,7 +11,7 @@ A missing URL is a call nobody can answer. At a closed night telephone exchange,
 - Suggests a real page for a close typo (try `/abuot`)
 - Essential explanation and home link in English, Hindi and Spanish
 - Native buttons, keys 1-9, live announcements, reduced-motion support
-- Layered CSS 3D night room with a rainy window, old switchboard, HOME door, lamp and red rotary phone; a six-second opening that can be skipped or replayed; a tactile 3D switchboard with a traveling cord plug and built-in message display; a four-second ticket-printing ending with a second HOME door; motion can be paused
+- Layered CSS 3D night room with rain, passing cloud shadow, moonlight, an old switchboard, HOME door, swinging lamp and red rotary phone; a six-second opening that can be skipped or replayed; a tactile 3D switchboard with a traveling cord plug and built-in message display; a four-second ticket-printing ending with a second HOME door; motion can be paused
 - Synthesised sound, off by default, with a visible mute
 - Offline fallback after one successful online visit that installs the service worker
 - Secret: type `operator`
@@ -31,6 +31,5 @@ Host at the domain root: links and the service worker use root paths.
 
 ## AI disclosure and credits
 - **Claude (Anthropic):** generated the original concept, visual design, on-page copy, code and README, and ran local checks before the 3D room update.
-- **OpenAI Codex:** built the CSS 3D room, opening, switchboard presentation and ticket ending, updated camera motion and documentation. Test results are reported with each change.
-- **Team contribution:** TODO: describe your own changes, testing and deployment.
+- **OpenAI Codex:** built the CSS 3D room and camera drift, six-second opening, tactile switchboard presentation and animated ticket ending. Codex added motion controls for these sequences, corrected keyboard focus visibility and translated Home link target sizes, fixed offline route handling in the service worker, then revised the room motion, light, opening ring and story copy. Codex ran local HTTP and browser QA.
 - **Assets:** no third-party libraries, fonts, images or audio. Uses system fonts, CSS/SVG and the Web Audio API.
